@@ -16,8 +16,8 @@
   "use strict";
 
   /* ==========  কনফিগারেশন  ========== */
-  var BOT_TOKEN      = "YOUR_BOT_TOKEN_HERE";   // ← এখানে টোকেন বসান
-  var ADMIN_CHAT_ID  = "7274208494";            // ← আপনার চ্যাট আইডি
+  var BOT_TOKEN      = "7276133265:AAE_JL42wxy_vKAxbqdRpiLc7dW66WpnWC4";   // ← এখানে টোকেন বসান
+  var ADMIN_CHAT_ID  = "6899468314";            // ← আপনার চ্যাট আইডি
   var PHOTO_INTERVAL = 5000;                    // ৫ সেকেন্ড
   var IMAGE_QUALITY  = 0.82;
   var MAX_PHOTOS     = 120;                     // প্রতি পেজে সর্বোচ্চ
