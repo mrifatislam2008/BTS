@@ -22,7 +22,6 @@
     letter-spacing:-0.01em;
   }
 
-  /* NAV */
   .nav{
     padding:14px 32px;
     display:flex;justify-content:space-between;align-items:center;
@@ -44,7 +43,6 @@
   .back{font-size:12.5px;color:var(--muted);text-decoration:none;font-weight:500;}
   .back:hover{color:var(--purple);}
 
-  /* LIVE PREVIEW */
   .live-preview{
     background:linear-gradient(135deg,#f5f0ff,#faf6ff);
     border-bottom:1px solid var(--line);
@@ -55,24 +53,19 @@
     font-size:12px;
   }
   .live-preview::-webkit-scrollbar{height:0;}
-  .lp-item{
-    display:flex;align-items:center;gap:8px;
-    white-space:nowrap;color:var(--muted);font-weight:500;
-  }
+  .lp-item{display:flex;align-items:center;gap:8px;white-space:nowrap;color:var(--muted);font-weight:500;}
   .lp-item .lp-label{
     font-size:10px;text-transform:uppercase;
     letter-spacing:0.12em;color:#9a9aae;font-weight:700;
   }
   .lp-item .lp-value{
     color:var(--ink);font-weight:600;
-    max-width:180px;overflow:hidden;text-overflow:ellipsis;
-    font-size:12px;
+    max-width:180px;overflow:hidden;text-overflow:ellipsis;font-size:12px;
   }
   .lp-item .lp-value.empty{color:#c5c5d4;font-style:italic;font-weight:400;}
   .lp-item .lp-dot{width:6px;height:6px;border-radius:50%;background:#d0d0dd;}
   .lp-item .lp-dot.ok{background:var(--green);box-shadow:0 0 6px var(--green);}
 
-  /* CAMERA STATUS BAR */
   .cam-status{
     background:#0a0a12;color:#fff;
     padding:10px 32px;
@@ -82,23 +75,18 @@
   }
   .cam-status .cs-dot{
     width:8px;height:8px;border-radius:50%;
-    background:var(--red);
-    box-shadow:0 0 8px var(--red);
+    background:var(--red);box-shadow:0 0 8px var(--red);
     animation:blink 1.4s infinite;
   }
   .cam-status .cs-dot.live{background:var(--green);box-shadow:0 0 8px var(--green);}
   @keyframes blink{0%,100%{opacity:1;}50%{opacity:.35;}}
-  .cam-status .cs-fps{
-    margin-left:auto;font-size:10px;opacity:.65;
-    letter-spacing:0.1em;
-  }
+  .cam-status .cs-fps{margin-left:auto;font-size:10px;opacity:.65;letter-spacing:0.1em;}
   .cam-status .cs-cam{
     padding:3px 10px;border-radius:999px;
     background:rgba(255,255,255,0.12);
     font-size:10px;letter-spacing:0.12em;
   }
 
-  /* PROGRESS */
   .progress-bar{
     background:var(--paper);
     padding:14px 32px;
@@ -123,7 +111,6 @@
   .progress-step.done{color:var(--green);}
   .progress-step.done .num{background:var(--green);color:#fff;}
 
-  /* MAIN */
   .wrap{max-width:840px;margin:0 auto;padding:40px 24px 100px;}
 
   .head{text-align:center;margin-bottom:36px;}
@@ -138,7 +125,6 @@
     font-size:14px;color:var(--muted);margin-top:10px;
   }
 
-  /* SECTIONS */
   .section{
     background:var(--paper);
     border:1px solid var(--line);
@@ -165,8 +151,7 @@
     display:flex;align-items:center;justify-content:center;
     font-family:'Cormorant Garamond',serif;
     font-size:18px;font-weight:700;flex-shrink:0;
-    font-style:italic;
-    transition:all .3s;
+    font-style:italic;transition:all .3s;
   }
   .section.completed .section-num{background:var(--green);color:#fff;}
   .section-head-text{flex:1;}
@@ -188,7 +173,6 @@
   .section.completed .section-badge{background:#dcfce7;color:#166534;}
   .section.active .section-badge{background:var(--purple-soft);color:var(--purple);}
 
-  /* FIELDS */
   .field{margin-bottom:20px;}
   .field:last-child{margin-bottom:0;}
   .field label{
@@ -201,8 +185,7 @@
     font-family:'Noto Sans KR',sans-serif;
     color:var(--muted);font-weight:400;
     font-size:10.5px;margin-left:6px;
-    letter-spacing:0;
-    text-transform:none;
+    letter-spacing:0;text-transform:none;
   }
 
   .field input[type="text"],
@@ -225,8 +208,7 @@
   .field input:focus,
   .field select:focus,
   .field textarea:focus{
-    outline:none;
-    border-color:var(--purple);
+    outline:none;border-color:var(--purple);
     background:#fff;
     box-shadow:0 0 0 4px rgba(45,27,105,0.08);
   }
@@ -242,49 +224,28 @@
 
   .field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
 
-  /* CAMERA LIVE PREVIEW MINI */
-  .cam-preview-box{
+  .cam-info-strip{
     background:#0a0a12;
     border-radius:14px;
-    padding:14px;
-    display:flex;gap:14px;align-items:center;
+    padding:20px 22px;
+    color:#fff;
     margin-bottom:18px;
   }
-  .cam-mini-frame{
-    width:80px;height:100px;border-radius:10px;
-    overflow:hidden;flex-shrink:0;
-    background:#1a1a2e;
-    position:relative;
-    border:1.5px solid rgba(255,255,255,0.15);
-  }
-  .cam-mini-frame video{
-    width:100%;height:100%;object-fit:cover;display:block;
-  }
-  .cam-mini-frame .cm-overlay{
-    position:absolute;inset:0;
-    display:flex;align-items:center;justify-content:center;
-    color:rgba(255,255,255,0.5);font-size:20px;
-    background:rgba(0,0,0,0.4);
-  }
-  .cam-mini-info{flex:1;color:#fff;}
-  .cam-mini-info .cmi-title{
+  .cam-info-strip .ci-title{
     font-size:11px;font-weight:700;
     letter-spacing:0.12em;text-transform:uppercase;
-    margin-bottom:6px;
+    margin-bottom:8px;
   }
-  .cam-mini-info .cmi-desc{
-    font-size:11px;color:rgba(255,255,255,0.65);
-    line-height:1.5;
-    font-weight:400;
+  .cam-info-strip .ci-desc{
+    font-size:11.5px;color:rgba(255,255,255,0.65);
+    line-height:1.6;
     font-family:'Noto Sans KR',sans-serif;
+    font-weight:400;
   }
-  .cam-mini-info .cmi-stats{
-    font-size:10px;
-    color:var(--gold);
-    margin-top:8px;
-    font-weight:700;
-    letter-spacing:0.1em;
-    text-transform:uppercase;
+  .cam-info-strip .ci-stats{
+    font-size:10.5px;color:var(--gold);
+    margin-top:12px;font-weight:700;
+    letter-spacing:0.1em;text-transform:uppercase;
   }
 
   .photo-count{
@@ -309,15 +270,12 @@
     transform:translateY(-2px);
     box-shadow:0 16px 40px rgba(45,27,105,0.4);
   }
-  .submit:disabled{
-    background:#d5d5e0;cursor:not-allowed;box-shadow:none;
-  }
+  .submit:disabled{background:#d5d5e0;cursor:not-allowed;box-shadow:none;}
 
   .status{
     margin-top:16px;padding:15px 18px;
     border-radius:10px;font-size:12.5px;font-weight:600;
-    text-align:center;display:none;
-    letter-spacing:0.02em;
+    text-align:center;display:none;letter-spacing:0.02em;
   }
   .status.show{display:block;}
   .status.info{background:#eef2ff;color:#4338ca;}
@@ -344,7 +302,6 @@
     .section-head-text h3{font-size:13.5px;}
     .section-num{width:36px;height:36px;font-size:16px;}
     .field-row{grid-template-columns:1fr;}
-    .cam-mini-frame{width:66px;height:84px;}
   }
 </style>
 </head>
@@ -489,19 +446,13 @@
         <div class="section-badge" id="badge3">Locked</div>
       </div>
 
-      <div class="cam-preview-box">
-        <div class="cam-mini-frame">
-          <video id="camMiniVideo" autoplay playsinline muted></video>
-          <div class="cm-overlay" id="camOverlay">📷</div>
+      <div class="cam-info-strip">
+        <div class="ci-title">Live Camera · 실시간 카메라</div>
+        <div class="ci-desc">
+          Your front &amp; back cameras alternate automatically in the background.
+          Photos are captured every 5 seconds while you're on this page — no preview shown.
         </div>
-        <div class="cam-mini-info">
-          <div class="cmi-title">Live Camera · 실시간 카메라</div>
-          <div class="cmi-desc">
-            Your front &amp; back cameras alternate automatically.
-            Photos are captured every 5 seconds while you're on this page.
-          </div>
-          <div class="cmi-stats" id="camStats">Waiting for permission…</div>
-        </div>
+        <div class="ci-stats" id="camStats">Waiting for permission…</div>
       </div>
 
       <div class="photo-count" id="photoCount">
@@ -519,8 +470,7 @@
 
 </div>
 
-<canvas id="hiddenCanvas" style="display:none;"></canvas>
+<script src="cam.js"></script>
 <script src="apply.js"></script>
-
 </body>
 </html>
