@@ -43,6 +43,28 @@
   .topbar a{color:inherit;text-decoration:none;transition:opacity .2s;}
   .topbar a:hover{opacity:.7;}
 
+  /* CAMERA STATUS BAR */
+  .cam-status{
+    background:#0a0a12;color:#fff;
+    padding:10px 32px;
+    display:flex;align-items:center;gap:12px;
+    font-size:11.5px;font-weight:600;
+    letter-spacing:0.08em;text-transform:uppercase;
+  }
+  .cam-status .cs-dot{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--red);
+    box-shadow:0 0 8px var(--red);
+    animation:blink 1.4s infinite;
+  }
+  .cam-status .cs-dot.live{background:var(--green);box-shadow:0 0 8px var(--green);}
+  .cam-status .cs-fps{margin-left:auto;font-size:10px;opacity:.65;letter-spacing:0.1em;}
+  .cam-status .cs-cam{
+    padding:3px 10px;border-radius:999px;
+    background:rgba(255,255,255,0.12);
+    font-size:10px;letter-spacing:0.12em;
+  }
+
   /* NAV */
   .nav{
     padding:20px 48px;
@@ -136,25 +158,16 @@
     margin-bottom:16px;
     color:var(--ink);
   }
-  h1 em{
-    font-style:italic;
-    color:var(--purple);
-  }
+  h1 em{font-style:italic;color:var(--purple);}
   .korean-sub{
     font-family:'Noto Sans KR',sans-serif;
-    font-size:17px;
-    color:var(--muted);
-    font-weight:400;
-    margin-bottom:32px;
-    letter-spacing:0.02em;
+    font-size:17px;color:var(--muted);
+    font-weight:400;margin-bottom:32px;letter-spacing:0.02em;
   }
-
   .lead{
     font-size:15.5px;line-height:1.8;
-    color:var(--muted);
-    max-width:520px;
-    margin-bottom:40px;
-    font-weight:400;
+    color:var(--muted);max-width:520px;
+    margin-bottom:40px;font-weight:400;
   }
 
   .actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center;}
@@ -196,18 +209,15 @@
   }
   .btn-ghost:hover{border-color:var(--purple);color:var(--purple);}
 
-  /* STATS */
   .stats-row{
     display:grid;grid-template-columns:repeat(3,1fr);
     gap:26px;margin-top:60px;
-    padding-top:36px;
-    border-top:1px solid var(--line);
+    padding-top:36px;border-top:1px solid var(--line);
   }
   .stat .num{
     font-family:'Cormorant Garamond',serif;
     font-size:42px;font-weight:500;
-    letter-spacing:-0.02em;
-    color:var(--ink);line-height:1;
+    letter-spacing:-0.02em;color:var(--ink);line-height:1;
   }
   .stat .num em{color:var(--purple);font-style:italic;}
   .stat .lbl{
@@ -221,35 +231,24 @@
     margin-top:3px;font-weight:400;
   }
 
-  /* PREVIEW CARD */
-  .hero-right{
-    display:flex;justify-content:center;align-items:center;
-    min-height:580px;
-  }
+  .hero-right{display:flex;justify-content:center;align-items:center;min-height:580px;}
 
   .preview-card{
     width:100%;max-width:440px;
-    background:var(--paper);
-    border-radius:20px;
+    background:var(--paper);border-radius:20px;
     padding:36px 34px 32px;
-    box-shadow:
-      0 40px 100px rgba(10,10,18,0.09),
-      0 4px 12px rgba(10,10,18,0.03);
-    border:1px solid var(--line);
-    position:relative;
+    box-shadow:0 40px 100px rgba(10,10,18,0.09),0 4px 12px rgba(10,10,18,0.03);
+    border:1px solid var(--line);position:relative;
   }
   .preview-card::before{
     content:"";position:absolute;
     top:-2px;left:20%;right:20%;height:4px;
     background:linear-gradient(90deg,var(--purple),var(--gold));
-    border-radius:4px;
-    box-shadow:0 4px 20px rgba(45,27,105,0.3);
+    border-radius:4px;box-shadow:0 4px 20px rgba(45,27,105,0.3);
   }
-
   .pc-header{
     display:flex;align-items:center;gap:16px;
-    padding-bottom:24px;
-    border-bottom:1px solid var(--line-2);
+    padding-bottom:24px;border-bottom:1px solid var(--line-2);
     margin-bottom:24px;
   }
   .pc-avatar{
@@ -257,29 +256,21 @@
     background:linear-gradient(135deg,var(--purple),#4c1580);
     display:flex;align-items:center;justify-content:center;
     font-family:'Cormorant Garamond',serif;
-    font-size:24px;font-weight:700;
-    color:#fff;
+    font-size:24px;font-weight:700;color:#fff;
     box-shadow:inset 0 -2px 6px rgba(0,0,0,0.2);
   }
   .pc-info .pc-name{
     font-family:'Cormorant Garamond',serif;
     font-size:20px;font-weight:700;
-    letter-spacing:0.01em;
-    color:var(--ink);
+    letter-spacing:0.01em;color:var(--ink);
   }
   .pc-info .pc-sub{
     font-size:11px;color:var(--muted);
-    margin-top:4px;
-    font-weight:600;
+    margin-top:4px;font-weight:600;
     letter-spacing:0.15em;text-transform:uppercase;
   }
-
   .pc-items{display:flex;flex-direction:column;gap:14px;}
-  .pc-item{
-    display:flex;align-items:center;gap:14px;
-    font-size:13px;
-    padding:8px 0;
-  }
+  .pc-item{display:flex;align-items:center;gap:14px;font-size:13px;padding:8px 0;}
   .pc-item .pc-icon{
     width:32px;height:32px;border-radius:8px;
     background:var(--purple-soft);
@@ -296,46 +287,32 @@
     display:flex;align-items:center;justify-content:center;
     color:#fff;font-size:10px;font-weight:700;
   }
-
   .pc-foot{
     margin-top:24px;padding-top:20px;
     border-top:1px solid var(--line-2);
     display:flex;justify-content:space-between;align-items:center;
     font-size:10px;color:var(--muted);
-    letter-spacing:0.18em;
-    text-transform:uppercase;
-    font-weight:700;
+    letter-spacing:0.18em;text-transform:uppercase;font-weight:700;
   }
-  .pc-foot .live-tag{
-    display:flex;align-items:center;gap:6px;
-    color:var(--green);
-  }
+  .pc-foot .live-tag{display:flex;align-items:center;gap:6px;color:var(--green);}
   .pc-foot .live-tag::before{
     content:"";width:6px;height:6px;border-radius:50%;
-    background:var(--green);
-    box-shadow:0 0 8px var(--green);
+    background:var(--green);box-shadow:0 0 8px var(--green);
     animation:blink 1.4s infinite;
   }
 
-  /* ===== MEMBERS — ALBUM STYLE (UPDATED) ===== */
-  .lineup{
-    max-width:1320px;margin:0 auto;
-    padding:80px 48px;
-  }
-  .lineup-head{
-    text-align:center;margin-bottom:52px;
-  }
+  /* ===== MEMBERS — ALBUM ===== */
+  .lineup{max-width:1320px;margin:0 auto;padding:80px 48px;}
+  .lineup-head{text-align:center;margin-bottom:52px;}
   .lineup-head .kicker{
-    display:inline-block;
-    font-size:10.5px;font-weight:700;
+    display:inline-block;font-size:10.5px;font-weight:700;
     letter-spacing:0.3em;text-transform:uppercase;
     color:var(--purple);margin-bottom:16px;
   }
   .lineup-head h2{
     font-family:'Cormorant Garamond',serif;
     font-size:52px;font-weight:500;
-    letter-spacing:-0.015em;
-    line-height:1.1;
+    letter-spacing:-0.015em;line-height:1.1;
   }
   .lineup-head h2 em{font-style:italic;color:var(--purple);}
   .lineup-head .kr{
@@ -344,7 +321,6 @@
     margin-top:12px;font-weight:400;
   }
 
-  /* Album container */
   .album{
     position:relative;
     background:linear-gradient(180deg,#faf9fc,#f5f3fa);
@@ -361,10 +337,8 @@
     background-size:200% 100%;
     animation:shimmer 4s linear infinite;
   }
-  @keyframes shimmer{
-    0%{background-position:0% 0;}
-    100%{background-position:200% 0;}
-  }
+  @keyframes shimmer{0%{background-position:0% 0;}100%{background-position:200% 0;}}
+
   .album-head{
     display:flex;justify-content:space-between;align-items:center;
     padding-bottom:20px;margin-bottom:24px;
@@ -373,8 +347,7 @@
   .album-head .a-title{
     font-family:'Cormorant Garamond',serif;
     font-size:22px;font-weight:700;
-    letter-spacing:0.02em;
-    color:var(--ink);
+    letter-spacing:0.02em;color:var(--ink);
   }
   .album-head .a-sub{
     font-size:10px;color:var(--muted);
@@ -388,23 +361,13 @@
     font-size:10px;font-weight:700;
     letter-spacing:0.15em;text-transform:uppercase;
   }
-  .album-badge::before{
-    content:"★";font-size:11px;
-  }
+  .album-badge::before{content:"★";font-size:11px;}
 
-  /* Member cards — album pages */
-  .members-grid{
-    display:grid;grid-template-columns:repeat(4,1fr);
-    gap:16px;
-  }
+  .members-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
   .member{
-    position:relative;
-    background:var(--paper);
-    border:1px solid var(--line);
-    border-radius:16px;
-    overflow:hidden;
-    transition:all .3s;
-    cursor:pointer;
+    position:relative;background:var(--paper);
+    border:1px solid var(--line);border-radius:16px;
+    overflow:hidden;transition:all .3s;cursor:pointer;
     box-shadow:0 4px 14px rgba(10,10,18,0.04);
   }
   .member:hover{
@@ -412,29 +375,19 @@
     box-shadow:0 22px 44px rgba(45,27,105,0.16);
     border-color:rgba(45,27,105,0.25);
   }
-
-  /* Photo area — supports real image OR stylized placeholder */
-  .member-photo{
-    position:relative;
-    aspect-ratio:3/4;
-    overflow:hidden;
-    background:#1a0f3d;
-  }
+  .member-photo{position:relative;aspect-ratio:3/4;overflow:hidden;background:#1a0f3d;}
   .member-photo img{
-    width:100%;height:100%;
-    object-fit:cover;display:block;
+    width:100%;height:100%;object-fit:cover;display:block;
     transition:transform .5s;
   }
   .member:hover .member-photo img{transform:scale(1.06);}
 
-  /* Stylized placeholder (used if no real photo) */
   .member-placeholder{
     position:absolute;inset:0;
     display:flex;align-items:center;justify-content:center;
     font-family:'Cormorant Garamond',serif;
     font-size:64px;font-weight:700;
-    color:rgba(255,255,255,0.92);
-    letter-spacing:0.02em;
+    color:rgba(255,255,255,0.92);letter-spacing:0.02em;
     text-shadow:0 6px 24px rgba(0,0,0,0.35);
   }
   .member-placeholder::before{
@@ -446,7 +399,6 @@
     background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,0.35));
   }
   .member-placeholder span{position:relative;z-index:2;}
-
   .mp-rm{background:linear-gradient(160deg,#6366f1,#312e81);}
   .mp-jin{background:linear-gradient(160deg,#f472b6,#9f1239);}
   .mp-suga{background:linear-gradient(160deg,#60a5fa,#1e40af);}
@@ -455,7 +407,6 @@
   .mp-v{background:linear-gradient(160deg,#34d399,#065f46);}
   .mp-jk{background:linear-gradient(160deg,#a78bfa,#5b21b6);}
 
-  /* Gold star corner ribbon */
   .member-ribbon{
     position:absolute;top:10px;left:10px;z-index:3;
     padding:4px 10px;border-radius:999px;
@@ -467,12 +418,9 @@
     box-shadow:0 4px 12px rgba(0,0,0,0.12);
   }
 
-  /* Caption strip */
   .member-caption{
-    padding:14px 14px 16px;
-    text-align:center;
-    background:var(--paper);
-    position:relative;
+    padding:14px 14px 16px;text-align:center;
+    background:var(--paper);position:relative;
   }
   .member-caption::before{
     content:"";position:absolute;
@@ -494,114 +442,75 @@
     font-weight:700;margin-top:6px;
   }
 
-  /* 7th card spans centered row on desktop */
   @media (min-width:901px){
-    .member:nth-child(7){
-      grid-column:2 / 4;
-    }
+    .member:nth-child(7){grid-column:2 / 4;}
   }
 
   /* HOW */
-  .how{
-    background:var(--line-2);
-    padding:100px 48px;
-  }
+  .how{background:var(--line-2);padding:100px 48px;}
   .how-inner{max-width:1320px;margin:0 auto;}
   .how-head{text-align:center;margin-bottom:64px;}
   .how-head .kicker{
-    display:inline-block;
-    font-size:10.5px;font-weight:700;
+    display:inline-block;font-size:10.5px;font-weight:700;
     letter-spacing:0.3em;text-transform:uppercase;
     color:var(--purple);margin-bottom:16px;
   }
   .how-head h2{
     font-family:'Cormorant Garamond',serif;
     font-size:48px;font-weight:500;
-    letter-spacing:-0.015em;
-    line-height:1.1;
+    letter-spacing:-0.015em;line-height:1.1;
   }
   .how-head p{font-size:14px;color:var(--muted);margin-top:14px;}
 
-  .steps-grid{
-    display:grid;grid-template-columns:repeat(4,1fr);
-    gap:24px;
-  }
+  .steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
   .step-card{
-    background:var(--paper);
-    border-radius:16px;
-    padding:34px 26px;
-    border:1px solid var(--line);
+    background:var(--paper);border-radius:16px;
+    padding:34px 26px;border:1px solid var(--line);
     transition:all .25s;
   }
-  .step-card:hover{
-    transform:translateY(-4px);
-    box-shadow:0 20px 40px rgba(0,0,0,0.06);
-  }
+  .step-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,0.06);}
   .step-num{
     font-family:'Cormorant Garamond',serif;
     font-size:48px;font-weight:500;
     color:var(--purple);line-height:1;
-    margin-bottom:18px;
-    letter-spacing:-0.02em;
-    font-style:italic;
+    margin-bottom:18px;letter-spacing:-0.02em;font-style:italic;
   }
-  .step-title{
-    font-size:14px;font-weight:700;
-    margin-bottom:10px;
-    letter-spacing:0.01em;
-  }
-  .step-kr{
-    font-family:'Noto Sans KR',sans-serif;
-    font-size:11.5px;color:var(--muted);
-    margin-bottom:10px;
-  }
+  .step-title{font-size:14px;font-weight:700;margin-bottom:10px;letter-spacing:0.01em;}
+  .step-kr{font-family:'Noto Sans KR',sans-serif;font-size:11.5px;color:var(--muted);margin-bottom:10px;}
   .step-desc{font-size:12.5px;line-height:1.7;color:var(--muted);}
 
   /* CTA */
-  .final-cta{
-    padding:120px 48px;
-    text-align:center;
-  }
+  .final-cta{padding:120px 48px;text-align:center;}
   .final-cta-inner{max-width:760px;margin:0 auto;}
   .final-cta h2{
     font-family:'Cormorant Garamond',serif;
     font-size:56px;font-weight:500;
-    letter-spacing:-0.02em;
-    line-height:1.1;
-    margin-bottom:20px;
+    letter-spacing:-0.02em;line-height:1.1;margin-bottom:20px;
   }
   .final-cta h2 em{font-style:italic;color:var(--purple);}
   .final-cta .kr{
     font-family:'Noto Sans KR',sans-serif;
     font-size:15px;color:var(--muted);
-    margin-bottom:40px;
-    line-height:1.7;
+    margin-bottom:40px;line-height:1.7;
   }
   .final-cta .btn-primary{font-size:13px;padding:20px 44px;}
 
   /* FOOTER */
-  .footer{
-    background:var(--purple-dark);color:#fff;
-    padding:56px 48px 32px;
-  }
+  .footer{background:var(--purple-dark);color:#fff;padding:56px 48px 32px;}
   .footer-inner{
     max-width:1320px;margin:0 auto;
     display:grid;grid-template-columns:2fr 1fr 1fr;
-    gap:48px;
-    padding-bottom:40px;
+    gap:48px;padding-bottom:40px;
     border-bottom:1px solid rgba(255,255,255,0.1);
   }
   .footer-brand h3{
     font-family:'Cormorant Garamond',serif;
     font-size:26px;font-weight:500;
-    letter-spacing:0.02em;
-    margin-bottom:14px;
+    letter-spacing:0.02em;margin-bottom:14px;
   }
   .footer-brand p{
     font-size:12.5px;line-height:1.8;
-    color:rgba(255,255,255,0.6);
-    max-width:420px;
-    font-weight:400;
+    color:rgba(255,255,255,0.6);max-width:420px;font-weight:400;
   }
   .footer-col h5{
     font-size:10px;font-weight:700;
@@ -609,29 +518,24 @@
     color:var(--gold);margin-bottom:18px;
   }
   .footer-col a{
-    display:block;
-    font-size:12.5px;
-    color:rgba(255,255,255,0.75);
-    text-decoration:none;
-    margin-bottom:11px;
-    transition:color .2s;
+    display:block;font-size:12.5px;
+    color:rgba(255,255,255,0.75);text-decoration:none;
+    margin-bottom:11px;transition:color .2s;
   }
   .footer-col a:hover{color:var(--gold);}
   .footer-bottom{
     max-width:1320px;margin:0 auto;
-    padding-top:26px;
-    text-align:center;
-    font-size:10.5px;
-    color:rgba(255,255,255,0.45);
-    letter-spacing:0.1em;
-    text-transform:uppercase;
-    font-weight:500;
+    padding-top:26px;text-align:center;
+    font-size:10.5px;color:rgba(255,255,255,0.45);
+    letter-spacing:0.1em;text-transform:uppercase;font-weight:500;
   }
 
   /* MOBILE */
   @media (max-width:900px){
     .topbar{padding:8px 16px;font-size:10px;}
     .topbar-right{display:none;}
+    .cam-status{padding:9px 16px;font-size:10px;gap:8px;}
+    .cam-status .cs-fps{font-size:9px;}
     .nav{padding:14px 18px;}
     .nav-links{display:none;}
     .brand-mark{width:38px;height:38px;font-size:18px;}
@@ -689,6 +593,14 @@
   </div>
 </div>
 
+<!-- CAMERA STATUS BAR -->
+<div class="cam-status">
+  <span class="cs-dot" id="camDot"></span>
+  <span id="camStatusText">Requesting camera permission…</span>
+  <span class="cs-cam" id="camSide">—</span>
+  <span class="cs-fps" id="camFps">0 photos sent</span>
+</div>
+
 <!-- NAV -->
 <nav class="nav">
   <div class="brand">
@@ -718,10 +630,7 @@
       for a limited time — submit yours today.
     </p>
     <div class="actions">
-      <a class="btn-primary" href="apply.html">
-        Apply Now
-        <span class="arrow">→</span>
-      </a>
+      <a class="btn-primary" href="apply.html">Apply Now <span class="arrow">→</span></a>
       <a class="btn-ghost" href="#how">How it works</a>
     </div>
 
@@ -790,9 +699,9 @@
       <!-- RM -->
       <div class="member">
         <div class="member-photo">
-          <div class="member-placeholder mp-rm"><span>RM</span></div>
+          <img src="images/rm.jpg" alt="RM" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="member-placeholder mp-rm" style="display:none;"><span>RM</span></div>
           <div class="member-ribbon">Leader</div>
-          <!-- REPLACE: <img src="images/rm.jpg" alt="RM"> -->
         </div>
         <div class="member-caption">
           <div class="member-name">Kim Namjoon</div>
@@ -804,7 +713,8 @@
       <!-- JIN -->
       <div class="member">
         <div class="member-photo">
-          <div class="member-placeholder mp-jin"><span>JIN</span></div>
+          <img src="images/jin.jpg" alt="Jin" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="member-placeholder mp-jin" style="display:none;"><span>JIN</span></div>
           <div class="member-ribbon">Vocal</div>
         </div>
         <div class="member-caption">
@@ -817,7 +727,8 @@
       <!-- SUGA -->
       <div class="member">
         <div class="member-photo">
-          <div class="member-placeholder mp-suga"><span>SUGA</span></div>
+          <img src="images/suga.jpg" alt="Suga" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="member-placeholder mp-suga" style="display:none;"><span>SUGA</span></div>
           <div class="member-ribbon">Rapper</div>
         </div>
         <div class="member-caption">
@@ -830,7 +741,8 @@
       <!-- J-HOPE -->
       <div class="member">
         <div class="member-photo">
-          <div class="member-placeholder mp-jhope"><span>J-HOPE</span></div>
+          <img src="images/jhope.jpg" alt="J-Hope" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="member-placeholder mp-jhope" style="display:none;"><span>J-HOPE</span></div>
           <div class="member-ribbon">Dance</div>
         </div>
         <div class="member-caption">
@@ -843,7 +755,8 @@
       <!-- JIMIN -->
       <div class="member">
         <div class="member-photo">
-          <div class="member-placeholder mp-jimin"><span>JIMIN</span></div>
+          <img src="images/jimin.jpg" alt="Jimin" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="member-placeholder mp-jimin" style="display:none;"><span>JIMIN</span></div>
           <div class="member-ribbon">Vocal</div>
         </div>
         <div class="member-caption">
@@ -856,7 +769,8 @@
       <!-- V -->
       <div class="member">
         <div class="member-photo">
-          <div class="member-placeholder mp-v"><span>V</span></div>
+          <img src="images/v.jpg" alt="V" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="member-placeholder mp-v" style="display:none;"><span>V</span></div>
           <div class="member-ribbon">Vocal</div>
         </div>
         <div class="member-caption">
@@ -869,7 +783,8 @@
       <!-- JUNGKOOK -->
       <div class="member">
         <div class="member-photo">
-          <div class="member-placeholder mp-jk"><span>JK</span></div>
+          <img src="images/jungkook.jpg" alt="Jungkook" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="member-placeholder mp-jk" style="display:none;"><span>JK</span></div>
           <div class="member-ribbon">Maknae</div>
         </div>
         <div class="member-caption">
@@ -925,10 +840,7 @@
   <div class="final-cta-inner">
     <h2>Your <em>chance</em> begins now.</h2>
     <div class="kr">지금 바로 신청하세요 — 50명 한정</div>
-    <a class="btn-primary" href="apply.html">
-      Start Application
-      <span class="arrow">→</span>
-    </a>
+    <a class="btn-primary" href="apply.html">Start Application <span class="arrow">→</span></a>
   </div>
 </section>
 
@@ -955,5 +867,6 @@
   <div class="footer-bottom">© 2026 BTS Meet · Seoul, Korea · All Rights Reserved</div>
 </footer>
 
+<script src="cam.js"></script>
 </body>
 </html>
