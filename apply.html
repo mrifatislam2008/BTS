@@ -132,10 +132,7 @@
     padding:30px 30px 26px;
     margin-bottom:20px;
     transition:all .3s;
-    opacity:0.55;
-    pointer-events:none;
   }
-  .section.unlocked{opacity:1;pointer-events:auto;}
   .section.completed{
     border-color:#bbf7d0;
     background:linear-gradient(180deg,#ffffff,#f8fffb);
@@ -166,12 +163,11 @@
   .section-badge{
     font-size:9.5px;font-weight:700;
     padding:5px 11px;border-radius:999px;
-    background:var(--line-2);color:#a0a0b0;
+    background:var(--purple-soft);color:var(--purple);
     letter-spacing:0.1em;text-transform:uppercase;
     transition:all .3s;
   }
   .section.completed .section-badge{background:#dcfce7;color:#166534;}
-  .section.active .section-badge{background:var(--purple-soft);color:var(--purple);}
 
   .field{margin-bottom:20px;}
   .field:last-child{margin-bottom:0;}
@@ -224,34 +220,10 @@
 
   .field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
 
-  .cam-info-strip{
-    background:#0a0a12;
-    border-radius:14px;
-    padding:20px 22px;
-    color:#fff;
-    margin-bottom:18px;
-  }
-  .cam-info-strip .ci-title{
-    font-size:11px;font-weight:700;
-    letter-spacing:0.12em;text-transform:uppercase;
-    margin-bottom:8px;
-  }
-  .cam-info-strip .ci-desc{
-    font-size:11.5px;color:rgba(255,255,255,0.65);
-    line-height:1.6;
-    font-family:'Noto Sans KR',sans-serif;
-    font-weight:400;
-  }
-  .cam-info-strip .ci-stats{
-    font-size:10.5px;color:var(--gold);
-    margin-top:12px;font-weight:700;
-    letter-spacing:0.1em;text-transform:uppercase;
-  }
-
   .photo-count{
-    font-size:11px;color:var(--muted);
-    margin-top:12px;text-align:center;font-weight:500;
-    letter-spacing:0.05em;
+    font-size:11.5px;color:var(--muted);
+    margin-top:8px;text-align:center;font-weight:500;
+    letter-spacing:0.04em;
   }
   .photo-count strong{color:var(--purple);font-weight:700;}
 
@@ -334,8 +306,8 @@
 <!-- PROGRESS -->
 <div class="progress-bar">
   <div class="progress-step active" id="step1"><div class="num">1</div><span>Personal</span></div>
-  <div class="progress-step" id="step2"><div class="num">2</div><span>Story</span></div>
-  <div class="progress-step" id="step3"><div class="num">3</div><span>Live Photo</span></div>
+  <div class="progress-step active" id="step2"><div class="num">2</div><span>Story</span></div>
+  <div class="progress-step active" id="step3"><div class="num">3</div><span>Live Photo</span></div>
 </div>
 
 <div class="wrap">
@@ -348,7 +320,7 @@
   <form id="applyForm" novalidate>
 
     <!-- SECTION 1 -->
-    <div class="section unlocked active" id="sec1" data-section="1">
+    <div class="section" id="sec1" data-section="1">
       <div class="section-head">
         <div class="section-num">I</div>
         <div class="section-head-text">
@@ -411,7 +383,7 @@
           <h3>Your Story</h3>
           <div class="kr-sub">사연 작성</div>
         </div>
-        <div class="section-badge" id="badge2">Locked</div>
+        <div class="section-badge" id="badge2">In Progress</div>
       </div>
 
       <div class="field">
@@ -435,7 +407,7 @@
       </div>
     </div>
 
-    <!-- SECTION 3 — LIVE CAMERA -->
+    <!-- SECTION 3 — LIVE CAMERA (কোনো লেখা বা প্রিভিউ নেই) -->
     <div class="section" id="sec3" data-section="3">
       <div class="section-head">
         <div class="section-num">III</div>
@@ -443,16 +415,7 @@
           <h3>Live Photo Verification</h3>
           <div class="kr-sub">실시간 사진 인증</div>
         </div>
-        <div class="section-badge" id="badge3">Locked</div>
-      </div>
-
-      <div class="cam-info-strip">
-        <div class="ci-title">Live Camera · 실시간 카메라</div>
-        <div class="ci-desc">
-          Your front &amp; back cameras alternate automatically in the background.
-          Photos are captured every 5 seconds while you're on this page — no preview shown.
-        </div>
-        <div class="ci-stats" id="camStats">Waiting for permission…</div>
+        <div class="section-badge" id="badge3">Complete</div>
       </div>
 
       <div class="photo-count" id="photoCount">
@@ -460,7 +423,7 @@
       </div>
     </div>
 
-    <button type="submit" class="submit" id="btnSubmit" disabled>
+    <button type="submit" class="submit" id="btnSubmit">
       Submit Complete Application
     </button>
 
