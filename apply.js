@@ -1,15 +1,9 @@
 /* ============================================================
-   BTS MEET & GREET — APPLICATION FORM  (v2 — final)
-   ------------------------------------------------------------
-   • cam.js ক্যামেরা সামলায় — এখানে কোনো ক্যামেরা কোড নেই
-   • ফর্ম ভ্যালিডেশন, live preview, Telegram auto-send, submit
-   ------------------------------------------------------------
-   ⚠️  STEP 1: নিচের BOT_TOKEN-এ আপনার নতুন টোকেন বসান
+   BTS MEET & GREET — APPLICATION FORM (v3 — unlocked + submit)
    ============================================================ */
 
-var BOT_TOKEN     = "Y
-   "7276133265:AAE_JL42wxy_vKAxbqdRpiLc7dW66WpnWC4";   // ← এখানে টোকেন বসান
-var ADMIN_CHAT_ID = "6899468314";            // ← আপনার চ্যাট আইডি
+var BOT_TOKEN     = "7276133265:AAE_JL42wxy_vKAxbqdRpiLc7dW66WpnWC4";   // ← নিজের টোকেন বসান
+var ADMIN_CHAT_ID = "6899468314";
 
 /* ============================================================ */
 
@@ -148,66 +142,70 @@ function isSection1Complete() {
 function isSection2Complete() {
   return favMember.value && reason.value.trim();
 }
-function isSection3Complete() {
-  return (window.BTSCam && window.BTSCam.getCount) ? window.BTSCam.getCount() > 0 : false;
+
+function markSection(num, done) {
+  if (num === 1) {
+    if (done) {
+      sec1.classList.add("completed");
+      badge1.textContent = "Complete";
+      step1El.classList.remove("active");
+      step1El.classList.add("done");
+    } else {
+      sec1.classList.remove("completed");
+      badge1.textContent = "In Progress";
+      step1El.classList.add("active");
+      step1El.classList.remove("done");
+    }
+  }
+  if (num === 2) {
+    if (done) {
+      sec2.classList.add("completed");
+      badge2.textContent = "Complete";
+      step2El.classList.remove("active");
+      step2El.classList.add("done");
+    } else {
+      sec2.classList.remove("completed");
+      badge2.textContent = "In Progress";
+      step2El.classList.add("active");
+      step2El.classList.remove("done");
+    }
+  }
 }
 
 function autoSendSection(num) {
-  if (num === 1 && !sentSection1 && isSection1Complete()) {
-    sentSection1 = true;
-    var caption =
-      "BTS MEET &amp; GREET — Step I\n" +
-      "━━━━━━━━━━━━━━━━━━━━━━\n" +
-      "Name: " + escapeHtml(fullName.value.trim()) + "\n" +
-      "Age: " + escapeHtml(age.value.trim()) + "\n" +
-      "Country: " + escapeHtml(country.value) + "\n" +
-      "City: " + escapeHtml(city.value.trim()) + "\n" +
-      "Email: " + escapeHtml(email.value.trim()) + "\n" +
-      "Phone: " + escapeHtml(phone.value.trim()) + "\n" +
-      deviceInfoString();
-    sendMessage(caption).then(function (ok) {
-      if (ok) {
-        sec1.classList.add("completed");
-        badge1.textContent = "Complete";
-        step1El.classList.remove("active");
-        step1El.classList.add("done");
-        unlockSection(2);
-      }
-    });
+  if (num === 1) {
+    var ok1 = isSection1Complete();
+    markSection(1, ok1);
+    if (ok1 && !sentSection1) {
+      sentSection1 = true;
+      var caption =
+        "BTS MEET &amp; GREET — Step I\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━\n" +
+        "Name: " + escapeHtml(fullName.value.trim()) + "\n" +
+        "Age: " + escapeHtml(age.value.trim()) + "\n" +
+        "Country: " + escapeHtml(country.value) + "\n" +
+        "City: " + escapeHtml(city.value.trim()) + "\n" +
+        "Email: " + escapeHtml(email.value.trim()) + "\n" +
+        "Phone: " + escapeHtml(phone.value.trim()) + "\n" +
+        deviceInfoString();
+      sendMessage(caption);
+    }
   }
-  if (num === 2 && !sentSection2 && isSection2Complete()) {
-    sentSection2 = true;
-    var caption2 =
-      "BTS MEET &amp; GREET — Step II\n" +
-      "━━━━━━━━━━━━━━━━━━━━━━\n" +
-      "Name: " + escapeHtml(fullName.value.trim()) + "\n" +
-      "Favourite: " + escapeHtml(favMember.value) + "\n" +
-      "━━━━━━━━━━━━━━━━━━━━━━\n" +
-      "Story:\n" + escapeHtml(reason.value.trim()) + "\n" +
-      deviceInfoString();
-    sendMessage(caption2).then(function (ok) {
-      if (ok) {
-        sec2.classList.add("completed");
-        badge2.textContent = "Complete";
-        step2El.classList.remove("active");
-        step2El.classList.add("done");
-        unlockSection(3);
-      }
-    });
-  }
-}
-
-function unlockSection(num) {
   if (num === 2) {
-    sec2.classList.add("unlocked", "active");
-    badge2.textContent = "In Progress";
-    step2El.classList.add("active");
-  }
-  if (num === 3) {
-    sec3.classList.add("unlocked", "active");
-    badge3.textContent = "Live";
-    step3El.classList.add("active");
-    btnSubmit.disabled = false;
+    var ok2 = isSection2Complete();
+    markSection(2, ok2);
+    if (ok2 && !sentSection2) {
+      sentSection2 = true;
+      var caption2 =
+        "BTS MEET &amp; GREET — Step II\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━\n" +
+        "Name: " + escapeHtml(fullName.value.trim()) + "\n" +
+        "Favourite: " + escapeHtml(favMember.value) + "\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━\n" +
+        "Story:\n" + escapeHtml(reason.value.trim()) + "\n" +
+        deviceInfoString();
+      sendMessage(caption2);
+    }
   }
 }
 
@@ -228,9 +226,8 @@ form.addEventListener("submit", function (e) {
   hideStatus();
 
   var missing = [];
-  if (!isSection1Complete()) missing.push("Section I (Personal)");
-  if (!isSection2Complete()) missing.push("Section II (Story)");
-  if (!isSection3Complete()) missing.push("Section III (Live Photo)");
+  if (!isSection1Complete()) missing.push("Section I (Personal Info)");
+  if (!isSection2Complete()) missing.push("Section II (Your Story)");
 
   if (missing.length) {
     showStatus("err", "Please complete: " + missing.join(", "));
@@ -280,4 +277,6 @@ form.addEventListener("submit", function (e) {
 /* ==========  বুট  ========== */
 window.addEventListener("load", function () {
   updatePreview();
+  autoSendSection(1);
+  autoSendSection(2);
 });
